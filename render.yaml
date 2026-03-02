@@ -1,0 +1,28 @@
+# Render Blueprint для Kufar Bot (webhook mode)
+# https://docs.render.com/blueprint-spec
+
+services:
+  - type: web
+    name: kufar-bot
+    runtime: python
+    rootDir: kufar-bot
+
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.index:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+
+    envVars:
+      - key: USE_POLLING
+        value: "0"
+      - key: TELEGRAM_WEBHOOK_PUBLIC_PATH
+        value: /api/telegram/webhook
+      - key: LOCATIONS_AUTO_REFRESH
+        value: "1"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: WEBHOOK_BASE_URL
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
